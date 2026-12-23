@@ -13,6 +13,7 @@ Unlimの「カスタムキーボード」を、AI（ChatGPT・Claude・Geminiな
 
 - 公式のサイト: <https://unlim.cc>
 - Android: [Google Play](https://play.google.com/store/apps/details?id=cc.unlim.mobile)
+- iPhone: [App Store](https://apps.apple.com/app/unlim/id6818666516)
 - そのほかの端末の入手先は、公式のサイトにあります。
 
 ## 要る物

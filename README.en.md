@@ -13,6 +13,7 @@ put it into **one file (.unlimpack)** and import it into Unlim.
 
 - The official site: <https://unlim.cc>
 - Android: [Google Play](https://play.google.com/store/apps/details?id=cc.unlim.mobile)
+- iPhone: [App Store](https://apps.apple.com/app/unlim/id6818666516)
 - For the other devices, see the official site.
 
 ## What you need
