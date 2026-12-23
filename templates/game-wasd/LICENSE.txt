@@ -1,0 +1,4 @@
+Copyright (c) 2026 Your Name
+
+このキーボードを、ほかの人が使ったり、直して配ったりしてよいかを、ここに書きます。
+Write here whether other people may use, change and share this keyboard.

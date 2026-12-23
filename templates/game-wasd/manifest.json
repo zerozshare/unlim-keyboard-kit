@@ -1,0 +1,16 @@
+{
+  "format": "unlim-input-layout",
+  "formatVersion": 1,
+  "runtimeApi": 1,
+  "id": "com.example.game-wasd",
+  "version": "1.0.0",
+  "name": "Game WASD",
+  "description": "WASD and action keys on the left, a trackpad to look around and two mouse buttons on the right.",
+  "authors": ["Your Name"],
+  "licenseFile": "LICENSE.txt",
+  "creditsFile": "CREDITS.txt",
+  "entry": "layout.html",
+  "stylesheet": "layout.css",
+  "bindings": "bindings.json",
+  "capabilities": ["keyboard", "pointer", "audio-feedback"]
+}
