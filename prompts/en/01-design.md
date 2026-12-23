@@ -151,7 +151,7 @@ Unlim refuses a file that breaks these rules. Do not use anything the rules do n
   - "hold" {"keys": ["CapsLock"], "to": "host"}: the Caps Lock of the other device.
   - "layer" with "mode": "toggle" (switch and stay; the default), "hold" (only while held) or "once" (for the next key only). Lang1 or Lang2 in "keys" switches Japanese input together with the layer.
   - "tapHold": a tap does "tap", a long press does "hold". "ms" is 120 to 500 (200 by default). No macro or mouseHold inside.
-  - "steps": combinations pressed one after another (1 to 32 steps, 16 keys a step, 64 keys in all, not one step with one key). "mods": primary (⌘ or Ctrl), ctrl, alt, shift, os.
+  - "steps": combinations pressed one after another (1 to 64 steps, 16 keys a step, 64 keys in all, not one step with one key). "mods": primary (⌘ or Ctrl), ctrl, alt, shift, os.
     "keys" are lowercase names: a-z 0-9 f1-f24 esc tab enter space bksp del ins up down left right home end pgup pgdn - = [ ] ; ' , . / \ ` yen ro num0-num9 numadd numsub nummul numdiv numdec numenter caps menu print eisu kana henkan muhenkan volup voldown mute play next prev stop.
     Write the modifiers (ctrl alt shift meta) in "mods", not in "keys". Ctrl+Alt+Del is not allowed. Needs "macros".
   - "ime": {"to": "ja" (Japanese input on), "en" (off) or "flip" (switch)}.
