@@ -632,7 +632,7 @@ STEP_MOD_OF = {"ctrl": "ctrl", "alt": "alt", "shift": "shift", "meta": "os"}
 STEP_MODS = ["primary", "ctrl", "alt", "shift", "os"]
 STEP_MOD_CODE = {"primary": "MetaLeft", "ctrl": "ControlLeft", "alt": "AltLeft", "shift": "ShiftLeft", "os": "OSLeft"}
 STEP_PRESS = ["primary", "ctrl", "os", "alt", "shift"]
-EXTRA_ACTS = ("act:voice act:full act:screen act:clip act:xfer act:pad act:ds act:ctl act:ime act:bar act:more act:keys act:zoom "
+EXTRA_ACTS = ("act:voice act:hmic act:full act:screen act:clip act:xfer act:pad act:ds act:ctl act:ime act:bar act:more act:keys act:zoom "
               "act:fill act:theme act:vd act:pack act:release").split()
 
 
@@ -775,7 +775,7 @@ def compile_extra(data, base, sound_files, bindings_raw, rep):
         fail("\"kind\": \"%s\"は使えません" % short(kind), "\"kind\": \"%s\" is not known" % short(kind))
 
     def steps_action(steps):
-        arr(steps, 1, 32, "\"steps\"", "\"steps\"")
+        arr(steps, 1, 64, "\"steps\"", "\"steps\"")
         total = 0
         out = []
         for st in steps:
@@ -2028,7 +2028,7 @@ SHELL_WORDS = re.compile(r"\b(?:curl|wget|iwr|iex|irm|invoke-webrequest|invoke-e
 ENTER_KEYS = ("Enter", "NumpadEnter")
 TYPING_KEY = re.compile(r"Key[A-Z]|Digit[0-9]|Space|Minus|Equal|Bracket(?:Left|Right)|Backslash|Semicolon|Quote|Backquote|Comma|Period|Slash")
 WAIT_RED_MS = 10000
-ASK_ACTS = ("act:clip", "act:voice", "act:xfer", "act:vd")
+ASK_ACTS = ("act:clip", "act:voice", "act:hmic", "act:xfer", "act:vd")
 HIDDEN_CATEGORIES = ("Cc", "Cf", "Zl", "Zp", "Zs", "Co", "Cn", "Cs")
 JS_SPACE = re.compile("[\t\n\x0b\x0c\r    -     　﻿]+")   # \s of a browser
 
