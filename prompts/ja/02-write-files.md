@@ -153,7 +153,7 @@ AIがコードを動かせる時（ChatGPTのファイルの読み書き・Claud
   - "hold" {"keys": ["CapsLock"], "to": "host"}: 相手のCaps Lock。
   - "layer"に"mode": "toggle"（切り替えたまま・初め）・"hold"（押している間だけ）・"once"（次の1キーだけ）。"keys"にLang1かLang2を書くと、層と一緒に日本語入力を入/切。
   - "tapHold": 軽く叩くと"tap"、長く押すと"hold"。"ms"は120〜500（初め200）。中にmacro・mouseHoldは書けない。
-  - "steps": 順に押す組み合わせ（1〜32段・1段に16キーまで・全部で64キーまで・1段1キーは不可）。"mods"はprimary（⌘かCtrl）・ctrl・alt・shift・os。
+  - "steps": 順に押す組み合わせ（1〜64段・1段に16キーまで・全部で64キーまで・1段1キーは不可）。"mods"はprimary（⌘かCtrl）・ctrl・alt・shift・os。
     "keys"は小文字の名前: a〜z 0〜9 f1〜f24 esc tab enter space bksp del ins up down left right home end pgup pgdn - = [ ] ; ' , . / \ ` yen ro num0〜num9 numadd numsub nummul numdiv numdec numenter caps menu print eisu kana henkan muhenkan volup voldown mute play next prev stop。
     修飾キー（ctrl alt shift meta）は"keys"でなく"mods"に書く。Ctrl+Alt+Delは不可。→ "macros"が要る。
   - "ime": {"to": "ja"（日本語入力を入れる）・"en"（切る）・"flip"（切り替え）}。
