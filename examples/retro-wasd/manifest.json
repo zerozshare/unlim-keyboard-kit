@@ -1,0 +1,17 @@
+{
+  "format": "unlim-input-layout",
+  "formatVersion": 1,
+  "runtimeApi": 1,
+  "id": "cc.unlim.kit.retro-wasd",
+  "version": "1.0.0",
+  "name": "Retro WASD",
+  "description": "An 8-bit game pad: neon W A S D, chunky pixel keys, a dotted trackpad and chip-tune blips. 8ビット風のゲーム用。光るWASDと、点々のトラックパッド。",
+  "authors": ["Unlim keyboard kit"],
+  "preview": "preview.png",
+  "licenseFile": "LICENSE.txt",
+  "creditsFile": "CREDITS.txt",
+  "entry": "layout.html",
+  "stylesheet": "layout.css",
+  "bindings": "bindings.json",
+  "capabilities": ["keyboard", "pointer", "audio-feedback"]
+}

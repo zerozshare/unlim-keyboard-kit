@@ -1,0 +1,98 @@
+/*
+  layout.css : お絵描きソフトのショートカット / shortcuts for drawing apps
+  キーに大きな印と小さな名前。キーが小さい時は小さな名前を隠します。
+  Each key has a big mark and a small name; the small name hides when the key is small.
+*/
+
+.kb {
+  --board: #202126;
+  --key: #2f3138;
+  --key-text: #f4f4f6;
+  --key-edge: #141518;
+  --tool: #3b3550;       /* 道具を選ぶキー / keys that pick a tool */
+  --mod: #3a3f4a;
+  --press: #b69cff;
+  --press-text: #1a1326;
+  --gap: 5px;
+  --edge: 6px;
+  --radius: 12px;
+}
+body[data-unlim-theme="light"] .kb {
+  --board: #ecebf2;
+  --key: #ffffff;
+  --key-text: #202126;
+  --key-edge: #c2c0cf;
+  --tool: #e7e0ff;
+  --mod: #dcdbe6;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.kb {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--edge);
+  background: var(--board);
+}
+.layer { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); }
+.row { flex: 1 1 0; min-height: 0; display: flex; gap: var(--gap); }
+
+.key {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--key);
+  color: var(--key-text);
+  box-shadow: 0 2px 0 var(--key-edge);
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  container-type: size;
+  transition: transform 60ms ease-out, background-color 60ms ease-out;
+}
+.key.tool { background: var(--tool); }
+.key.mod { background: var(--mod); }
+.key.wide { flex-grow: 1.4; }
+
+.t {
+  font-size: clamp(11px, min(40cqh, 30cqw), 26px);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+.s {
+  font-size: clamp(8px, min(17cqh, 14cqw), 12px);
+  line-height: 1;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+/* キーが小さい時は名前を隠す / hide the small name on small keys */
+@container (height < 44px) {
+  .s { display: none; }
+}
+
+.key[data-active] {
+  transform: translateY(2px) scale(0.97);
+  box-shadow: 0 0 0 var(--key-edge);
+  background: var(--press);
+  color: var(--press-text);
+}
+
+.mac { display: none; }
+body[data-unlim-host="darwin"] .mac { display: inline; }
+body[data-unlim-host="darwin"] .pc { display: none; }

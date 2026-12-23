@@ -1,0 +1,100 @@
+/*
+  layout.css : 見た目 / the look
+
+  - キーボードは枠いっぱいに広がり、キーは縦にも横にも伸びます。大きさが変わってもキーの数と並びは変えません。
+    The keyboard fills its frame and the keys stretch both ways. The number and the order of the keys never change with the size.
+  - 押している間、キーにdata-activeが付きます / while a key is pressed it has data-active.
+  - 使えない物 / not allowed: @import @font-face, url() of anything but a PNG/JPEG in the pack,
+    attr() counter() image-set() and the clip-path shapes (inset() circle() polygon() path()).
+*/
+
+/* ---- 色と大きさ（ここを変えると全体が変わる）/ colors and sizes (change these first) ---- */
+.kb {
+  --board: #1c1e23;      /* 地 / the board */
+  --key: #30343b;        /* キー / a key */
+  --key-text: #f1f2f4;   /* 字 / the label */
+  --key-edge: #121317;   /* キーの下の影 / the edge under a key */
+  --mod: #3c4250;        /* Shift・Fnなど / modifier keys */
+  --big: #4a5161;        /* Enter・Space */
+  --press: #ffb347;      /* 押した時 / when pressed */
+  --press-text: #1c1e23;
+  --gap: 5px;            /* キーの間 / between keys */
+  --pad: 6px;            /* 外の余白 / around the board */
+  --radius: 10px;        /* キーの角 / key corners */
+}
+
+/* 明るい画面の時（Unlimが付ける印）/ when Unlim shows a light look */
+body[data-unlim-theme="light"] .kb {
+  --board: #e6e8ec;
+  --key: #ffffff;
+  --key-text: #1c1e23;
+  --key-edge: #b9bec8;
+  --mod: #d7dbe3;
+  --big: #c9ced8;
+}
+
+/* ---- 枠いっぱい / fill the frame ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.kb {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--pad);
+  background: var(--board);
+}
+
+/* 層と段: 残りの高さを等しく分ける / layers and rows share the height equally */
+.layer { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); }
+.row { flex: 1 1 0; min-height: 0; display: flex; gap: var(--gap); }
+
+/* ---- キー / a key ---- */
+.key {
+  flex: 1 1 0;            /* 幅を等しく分ける。2倍にするなら.w2 / equal widths; .w2 for double */
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--key);
+  color: var(--key-text);
+  box-shadow: 0 3px 0 var(--key-edge);
+  font: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;   /* 字の大きさをキーの大きさに合わせる / the label follows the key size */
+  transition: transform 60ms ease-out, background-color 60ms ease-out;
+}
+.key.mod { background: var(--mod); }
+.key.big { background: var(--big); }
+.w2 { flex-grow: 2; }
+.w3 { flex-grow: 3; }
+
+/* 字: キーが大きいと大きく、小さいと小さく（ゆがめない）/ the label grows and shrinks with the key, never stretched */
+.t {
+  font-size: clamp(10px, min(42cqh, 30cqw), 26px);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* 押した時 / pressed */
+.key[data-active] {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--key-edge);
+  background: var(--press);
+  color: var(--press-text);
+}
+
+/* ⌘は相手がMacの時だけ、Ctrlはそれ以外の時 / ⌘ on a Mac host, Ctrl on the others */
+.mac { display: none; }
+body[data-unlim-host="darwin"] .mac { display: inline; }
+body[data-unlim-host="darwin"] .pc { display: none; }

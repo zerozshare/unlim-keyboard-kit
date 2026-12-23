@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "size": {
+    "narrow": {"cols": 4, "rows": 6},
+    "wide": {"cols": 8, "rows": 6}
+  },
+  "feedback": {
+    "haptic": {"default": "light"}
+  }
+}

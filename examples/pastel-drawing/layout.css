@@ -1,0 +1,90 @@
+/* パステルお絵描き: 白い地にパステル6色のキー。押すと少し沈んで濃くなります。
+   pastel keys in six colors on a white board; a pressed key sinks a little and gets darker */
+
+.kb {
+  --board: #fbfaff;
+  --key-text: #4b4560;
+  --key-edge: #ddd6ee;
+  --c1: #ffd9e2;   /* もも / peach pink */
+  --c2: #d9ecff;   /* そら / sky */
+  --c3: #e3f7df;   /* わかば / mint */
+  --c4: #fff2c9;   /* たまご / cream yellow */
+  --c5: #ece0ff;   /* ふじ / lavender */
+  --c6: #ffe4cc;   /* あんず / apricot */
+  --gap: 6px;
+  --edge: 8px;
+  --radius: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: "Hiragino Maru Gothic ProN", system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.kb {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--edge);
+  background: linear-gradient(160deg, #ffffff 0%, var(--board) 55%, #f3f0fb 100%);
+}
+.layer { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: var(--gap); }
+.row { flex: 1 1 0; min-height: 0; display: flex; gap: var(--gap); }
+
+.key {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--key-text);
+  box-shadow: 0 3px 0 var(--key-edge), 0 4px 10px rgba(120, 100, 170, 0.12);
+  font: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  container-type: size;
+  transition: transform 70ms ease-out, filter 70ms ease-out;
+}
+.c1 { background: var(--c1); }
+.c2 { background: var(--c2); }
+.c3 { background: var(--c3); }
+.c4 { background: var(--c4); }
+.c5 { background: var(--c5); }
+.c6 { background: var(--c6); }
+.key.wide { flex-grow: 1.4; }
+
+.t {
+  font-size: clamp(11px, min(38cqh, 28cqw), 26px);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.t.big { font-size: clamp(14px, min(52cqh, 38cqw), 34px); }
+.s {
+  font-size: clamp(8px, min(17cqh, 13cqw), 12px);
+  line-height: 1;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+@container (height < 44px) {
+  .s { display: none; }
+}
+
+.key[data-active] {
+  transform: translateY(2px) scale(0.97);
+  box-shadow: 0 1px 0 var(--key-edge);
+  filter: saturate(2.2) brightness(0.92);
+}
+
+.mac { display: none; }
+body[data-unlim-host="darwin"] .mac { display: inline; }
+body[data-unlim-host="darwin"] .pc { display: none; }

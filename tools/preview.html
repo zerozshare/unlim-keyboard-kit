@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unlim keyboard preview</title>
+<!--
+  preview.html: see a custom keyboard before you put it into Unlim.
+  Open this file in a browser (Chrome, Edge, Safari, Firefox). Choose the folder of your keyboard, or a .unlimpack file.
+  Nothing is sent anywhere: the files are read in this page only. The keyboard is drawn in a frame where no script can run.
+  This is a preview: Unlim itself checks the file again when you import it (use tools/unlimpack.py check as well).
+-->
+<style>
+  :root { color-scheme: dark; --bg: #15161a; --panel: #202228; --line: #34373f; --text: #eceef2; --dim: #9aa0ab; --accent: #ffb347; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 14px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+  header h1 { font-size: 15px; margin: 0 12px 0 0; }
+  button, select, input { font: inherit; color: inherit; background: #2c2f37; border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; }
+  button:hover { border-color: #565b66; }
+  button[aria-pressed="true"] { background: #4a3c22; border-color: var(--accent); }
+  label.pick { display: inline-block; background: #2c2f37; border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+  label.pick input { display: none; }
+  .group { display: inline-flex; gap: 4px; align-items: center; }
+  .group > span { color: var(--dim); margin-right: 2px; }
+  main { padding: 14px; display: grid; gap: 14px; }
+  #stage { display: flex; justify-content: center; }
+  #box { position: relative; resize: both; overflow: hidden; width: 390px; height: 300px; min-width: 120px; min-height: 80px;
+         background: repeating-conic-gradient(#2a2c33 0 25%, #23252b 0 50%) 0 0 / 24px 24px; border: 1px dashed #5b606b; }
+  #frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: transparent; }
+  #size { color: var(--dim); text-align: center; font-variant-numeric: tabular-nums; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 800px) { .cols { grid-template-columns: 1fr; } }
+  section.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-height: 120px; }
+  section.card h2 { font-size: 13px; margin: 0 0 6px; color: var(--dim); font-weight: 600; }
+  #log, #notes { margin: 0; padding: 0; list-style: none; max-height: 220px; overflow: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; }
+  #notes li.err { color: #ff9b8f; } #notes li.warn { color: #ffd479; } #notes li.ok { color: #8fe3a6; }
+  #empty { text-align: center; color: var(--dim); padding: 40px 0; }
+  #drop.over { outline: 2px dashed var(--accent); outline-offset: 6px; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="t-title">Keyboard preview</h1>
+  <label class="pick"><span id="t-folder">Choose a folder</span><input id="pickDir" type="file" webkitdirectory multiple></label>
+  <label class="pick"><span id="t-file">Choose a .unlimpack</span><input id="pickFile" type="file" accept=".unlimpack,.zip"></label>
+  <span class="group"><span id="t-size">Size</span>
+    <button data-size="390x300" id="s-p">Phone</button>
+    <button data-size="800x300" id="s-l">Phone sideways</button>
+    <button data-size="1024x400" id="s-t">Tablet</button>
+    <button data-size="600x260" id="s-c">PC</button>
+    <button data-size="960x540" id="s-shot">960×540</button>
+  </span>
+  <span class="group"><span id="t-look">Look</span>
+    <select id="theme"><option value="dark">dark</option><option value="light">light</option><option value="paper">paper</option></select>
+    <select id="host"><option value="windows">Windows</option><option value="darwin">Mac</option><option value="linux">Linux</option></select>
+  </span>
+  <span class="group" id="layers"></span>
+</header>
+<main id="drop">
+  <div id="empty"></div>
+  <div id="stage" hidden><div id="box"><iframe id="frame" sandbox="allow-same-origin" title="keyboard"></iframe></div></div>
+  <div id="size" hidden></div>
+  <div class="cols">
+    <section class="card"><h2 id="t-log">Pressed keys</h2><ul id="log"></ul></section>
+    <section class="card"><h2 id="t-notes">Notes</h2><ul id="notes"></ul></section>
+  </div>
+</main>
+<script>
+'use strict';
+(() => {
+  const JA = (navigator.language || '').toLowerCase().startsWith('ja');
+  const T = JA ? {
+    title: 'キーボードの見本', folder: 'フォルダを選ぶ', file: '.unlimpackを選ぶ', size: '大きさ', look: '見た目', log: '押したキー', notes: '気づいた事',
+    p: 'スマホ縦', l: 'スマホ横', t: 'タブレット', c: 'PC', empty: 'キーボードのフォルダか.unlimpackを選んでください（ここに.unlimpackを落としても開けます）。ファイルを直したら、もう一度選んでください。',
+    layers: '層', noManifest: 'manifest.jsonがいちばん上にありません', bad: '読めません', removedTag: '使えない部品を外しました', removedAttr: '使えない属性を外しました',
+    unknownAction: 'bindings.jsonに無い動き', missingFile: 'パックに無いファイル', ok: '読めました。最後はtools/unlimpack.py checkとUnlimの読み込みで確かめてください。',
+    macros: '字を打つ・マクロのキーがあるのに、manifest.jsonのcapabilitiesに"macros"がありません', sound: '音', drag: '右下の角を引っぱると大きさを変えられます',
+    tp: 'トラックパッド', press: '押す', release: '離す'
+  } : {
+    title: 'Keyboard preview', folder: 'Choose a folder', file: 'Choose a .unlimpack', size: 'Size', look: 'Look', log: 'Pressed keys', notes: 'Notes',
+    p: 'Phone', l: 'Phone sideways', t: 'Tablet', c: 'PC', empty: 'Choose the folder of a keyboard or a .unlimpack file (you can also drop a .unlimpack here). After you change a file, choose it again.',
+    layers: 'Layers', noManifest: 'no manifest.json at the top', bad: 'cannot be read', removedTag: 'an element that is not allowed was left out', removedAttr: 'an attribute that is not allowed was left out',
+    unknownAction: 'an action that bindings.json does not have', missingFile: 'a file that is not in the pack', ok: 'Loaded. Check it with tools/unlimpack.py check and by importing it into Unlim as well.',
+    macros: 'there are text or macro keys but no "macros" in "capabilities" of manifest.json', sound: 'sound', drag: 'drag the bottom right corner to change the size',
+    tp: 'trackpad', press: 'press', release: 'release'
+  };
+  const $ = id => document.getElementById(id);
+  document.documentElement.lang = JA ? 'ja' : 'en';
+  for (const [id, key] of [['t-title', 'title'], ['t-folder', 'folder'], ['t-file', 'file'], ['t-size', 'size'], ['t-look', 'look'], ['t-log', 'log'], ['t-notes', 'notes'], ['s-p', 'p'], ['s-l', 'l'], ['s-t', 't'], ['s-c', 'c']]) $(id).textContent = T[key];
+  $('empty').textContent = T.empty;
+
+  const notes = $('notes'), log = $('log');
+  const note = (text, kind = '') => { const li = document.createElement('li'); li.textContent = text; if (kind) li.className = kind; notes.append(li); };
+  const said = (text) => { const li = document.createElement('li'); li.textContent = text; log.prepend(li); while (log.children.length > 60) log.lastChild.remove(); };
+
+  // ---- reading a .unlimpack (a ZIP) ----
+  async function inflate(bytes) {
+    const ds = new DecompressionStream('deflate-raw');
+    const out = new Response(new Blob([bytes]).stream().pipeThrough(ds));
+    return new Uint8Array(await out.arrayBuffer());
+  }
+  async function readZip(buf) {
+    const b = new Uint8Array(buf), v = new DataView(buf);
+    let eocd = -1;
+    for (let i = b.length - 22; i >= Math.max(0, b.length - 65557); i--) if (v.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+    if (eocd < 0) throw Error('not a ZIP');
+    const count = v.getUint16(eocd + 10, true);
+    let p = v.getUint32(eocd + 16, true);
+    const files = new Map(), dec = new TextDecoder();
+    for (let n = 0; n < count; n++) {
+      if (v.getUint32(p, true) !== 0x02014b50) throw Error('bad ZIP directory');
+      const method = v.getUint16(p + 10, true), csize = v.getUint32(p + 20, true), nlen = v.getUint16(p + 28, true),
+        elen = v.getUint16(p + 30, true), clen = v.getUint16(p + 32, true), off = v.getUint32(p + 42, true);
+      const name = dec.decode(b.subarray(p + 46, p + 46 + nlen));
+      p += 46 + nlen + elen + clen;
+      if (name.endsWith('/')) continue;
+      const lnlen = v.getUint16(off + 26, true), lelen = v.getUint16(off + 28, true), start = off + 30 + lnlen + lelen;
+      const raw = b.subarray(start, start + csize);
+      files.set(name, method === 0 ? raw.slice() : method === 8 ? await inflate(raw) : null);
+    }
+    return files;
+  }
+  async function readFolder(list) {
+    const files = new Map();
+    for (const f of list) {
+      const parts = (f.webkitRelativePath || f.name).split('/');
+      if (parts.length > 1) parts.shift();
+      const name = parts.join('/');
+      if (parts.some(x => x.startsWith('.') || x === '__MACOSX')) continue;
+      files.set(name, new Uint8Array(await f.arrayBuffer()));
+    }
+    return files;
+  }
+
+  // ---- the pack ----
+  const text = (files, name) => files.has(name) && files.get(name) ? new TextDecoder().decode(files.get(name)) : null;
+  const resolve = (ref, from) => {
+    if (typeof ref !== 'string' || !ref || ref.startsWith('/') || /[\\:%?#\u0000-\u001f]/.test(ref)) return null;
+    const base = from.split('/'); base.pop();
+    for (const part of ref.split('/')) { if (part === '.' || part === '') continue; if (part === '..') { if (!base.length) return null; base.pop(); } else base.push(part); }
+    return base.join('/');
+  };
+  const b64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
+  const TAGS = new Set(['section', 'div', 'span', 'button', 'p', 'label', 'strong', 'em', 'small', 'br', 'img']);
+  const ATTRS = new Set(['id', 'class', 'title', 'lang', 'dir', 'role', 'aria-label', 'aria-hidden', 'data-layer', 'data-action', 'data-unlim-trackpad', 'type', 'src', 'alt', 'width', 'height']);
+
+  let pack = null, audio = null;
+  const frame = $('frame');
+
+  function sanitize(html, files, entry, actions, pads) {
+    const t = document.createElement('template');
+    t.innerHTML = html;
+    const walk = node => {
+      for (const child of [...node.childNodes]) {
+        if (child.nodeType === 8) { child.remove(); continue; }
+        if (child.nodeType !== 1) continue;
+        const tag = child.localName;
+        if (!TAGS.has(tag)) { note(T.removedTag + ': <' + tag + '>', 'err'); child.remove(); continue; }
+        for (const a of [...child.attributes]) {
+          if (!ATTRS.has(a.name)) { note(T.removedAttr + ': ' + a.name + ' (<' + tag + '>)', 'err'); child.removeAttribute(a.name); }
+        }
+        const act = child.getAttribute('data-action');
+        if (act !== null && !actions.has(act)) note(T.unknownAction + ': data-action="' + act + '"', 'err');
+        const pad = child.getAttribute('data-unlim-trackpad');
+        if (pad !== null && !pads.has(pad)) note(T.unknownAction + ': data-unlim-trackpad="' + pad + '"', 'err');
+        if (tag === 'img') {
+          const path = resolve(child.getAttribute('src'), entry), data = path && files.get(path);
+          if (data && /\.(png|jpe?g)$/i.test(path)) child.setAttribute('src', 'data:image/' + (/\.png$/i.test(path) ? 'png' : 'jpeg') + ';base64,' + b64(data));
+          else { note(T.missingFile + ': ' + child.getAttribute('src'), 'err'); child.removeAttribute('src'); }
+        }
+        walk(child);
+      }
+    };
+    walk(t.content);
+    return t;
+  }
+  function cssWithPictures(css, files, sheet) {
+    return css.replace(/url\(\s*(["']?)([^"')]*)\1\s*\)/gi, (m, q, ref) => {
+      const path = resolve(ref, sheet), data = path && files.get(path);
+      if (!data || !/\.(png|jpe?g)$/i.test(path)) { note(T.missingFile + ': url(' + ref + ')', 'err'); return 'none'; }
+      return 'url("data:image/' + (/\.png$/i.test(path) ? 'png' : 'jpeg') + ';base64,' + b64(data) + '")';
+    });
+  }
+  // what is drawn while Unlim shows the e-paper look (an approximation of Unlim's own)
+  const PAPER = 'body[data-unlim-theme="paper"] *,body[data-unlim-theme="paper"] *::before,body[data-unlim-theme="paper"] *::after{box-shadow:none!important;text-shadow:none!important;filter:none!important;background-image:none!important;background-color:transparent!important;color:#000!important;border-color:#000!important;animation:none!important;transition:none!important}' +
+    'body[data-unlim-theme="paper"] [data-action],body[data-unlim-theme="paper"] [data-unlim-trackpad]{background-color:#fff!important;outline:1px solid #000!important;outline-offset:-1px!important}' +
+    'body[data-unlim-theme="paper"] [data-action][data-active]{background-color:#000!important}body[data-unlim-theme="paper"] [data-action][data-active] *{color:#fff!important}';
+
+  async function load(files) {
+    notes.textContent = ''; log.textContent = '';
+    const mtext = text(files, 'manifest.json');
+    if (!mtext) { note(T.noManifest, 'err'); return; }
+    let manifest, bindings, extra = null;
+    try { manifest = JSON.parse(mtext); } catch (e) { note('manifest.json: ' + T.bad + ' (' + e.message + ')', 'err'); return; }
+    try { bindings = JSON.parse(text(files, manifest.bindings) || ''); } catch (e) { note(manifest.bindings + ': ' + T.bad + ' (' + e.message + ')', 'err'); return; }
+    if (files.has('unlim2.json')) { try { extra = JSON.parse(text(files, 'unlim2.json')); } catch (e) { note('unlim2.json: ' + T.bad + ' (' + e.message + ')', 'err'); } }
+    const html = text(files, manifest.entry), css = text(files, manifest.stylesheet);
+    if (html === null || css === null) { note(T.missingFile + ': ' + (html === null ? manifest.entry : manifest.stylesheet), 'err'); return; }
+    const actions = new Map(Object.entries(bindings.actions || {}));
+    if (extra && extra.actions) for (const [k, a] of Object.entries(extra.actions)) if (actions.has(k)) actions.set(k, a);
+    const pads = new Set(Object.keys(bindings.surfaces || {}));
+    const usesMacros = [...actions.values()].some(a => a && (a.kind === 'text' || a.kind === 'macro' || a.kind === 'steps'));
+    if (usesMacros && !(manifest.capabilities || []).includes('macros')) note(T.macros, 'err');
+    const tpl = sanitize(html, files, manifest.entry, actions, pads);
+    const style = cssWithPictures(css, files, manifest.stylesheet);
+    const sounds = new Map();
+    const fb = bindings.feedback || {};
+    for (const [name, s] of Object.entries(fb.sounds || {})) if (s && files.has(s.file)) sounds.set(name, {bytes: files.get(s.file), gain: Number(s.gain) || 0, buf: null});
+    pack = {manifest, actions, pads, fb, sounds, extra};
+    // the frame: no script runs in it (sandbox without allow-scripts), it loads nothing from outside (its own policy)
+    frame.srcdoc = '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; img-src data:"></head><body></body></html>';
+    await new Promise(r => frame.addEventListener('load', r, {once: true}));
+    const doc = frame.contentDocument;
+    const st = doc.createElement('style'); st.textContent = style; doc.head.append(st);
+    const fixed = doc.createElement('style'); fixed.textContent = PAPER; doc.head.append(fixed);
+    doc.body.append(doc.importNode(tpl.content, true));
+    const layers = [...doc.querySelectorAll('[data-layer]')].map(n => n.getAttribute('data-layer'));
+    pack.layers = layers;
+    show(layers[0] || '');
+    paintMarks();
+    const lb = $('layers'); lb.textContent = '';
+    if (layers.length) {
+      const s = document.createElement('span'); s.textContent = T.layers; lb.append(s);
+      for (const name of layers) { const btn = document.createElement('button'); btn.textContent = name; btn.dataset.layer = name; btn.onclick = () => show(name); lb.append(btn); }
+    }
+    hook(doc);
+    $('empty').hidden = true; $('stage').hidden = false; $('size').hidden = false;
+    note((manifest.name || '?') + ' ' + (manifest.version || '') + ' — ' + T.ok, 'ok');
+    note(T.drag);
+    sizeText();
+  }
+
+  // ---- what Unlim does in the frame: one layer on show, the pressed key marked, the marks of the body ----
+  let current = '';
+  function show(name) {
+    const doc = frame.contentDocument; if (!doc) return;
+    current = name;
+    doc.body.setAttribute('data-current-layer', name);
+    for (const n of doc.querySelectorAll('[data-layer]')) {
+      const off = n.getAttribute('data-layer') !== name;
+      n.inert = off;
+      if (off) n.style.setProperty('display', 'none', 'important'); else n.style.removeProperty('display');
+    }
+    for (const b of $('layers').querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.layer === name));
+  }
+  function paintMarks() {
+    const doc = frame.contentDocument; if (!doc) return;
+    doc.body.setAttribute('data-unlim-theme', $('theme').value);
+    doc.body.setAttribute('data-unlim-host', $('host').value);
+  }
+  $('theme').onchange = paintMarks; $('host').onchange = paintMarks;
+
+  function describe(a) {
+    if (!a) return '?';
+    const keys = k => (k || []).join(' + ');
+    switch (a.kind) {
+      case 'hold': return 'hold ' + keys(a.keys) + (a.latch ? ' (latch)' : '');
+      case 'key': return 'key ' + a.code;
+      case 'chord': return 'chord ' + keys(a.keys);
+      case 'text': return 'text "' + a.value + '"';
+      case 'macro': return 'macro (' + (a.steps || []).length + ')';
+      case 'layer': return 'layer → ' + a.target + (a.mode ? ' (' + a.mode + ')' : '');
+      case 'mouseHold': return 'mouse ' + a.button;
+      case 'steps': return 'steps (' + (a.steps || []).length + ')';
+      case 'tapHold': return 'tap: ' + describe(a.tap) + ' / hold: ' + describe(a.hold);
+      case 'ime': return 'ime → ' + a.to;
+      default: return a.kind;
+    }
+  }
+  async function play(name) {
+    if (!name || !pack || !pack.sounds.has(name)) return;
+    try {
+      audio = audio || new AudioContext();
+      const s = pack.sounds.get(name);
+      if (!s.buf) s.buf = await audio.decodeAudioData(s.bytes.slice().buffer);
+      const src = audio.createBufferSource(), g = audio.createGain();
+      g.gain.value = s.gain * 0.65; src.buffer = s.buf; src.connect(g).connect(audio.destination); src.start();
+    } catch (e) { note(T.sound + ': ' + name + ' — ' + T.bad, 'warn'); }
+  }
+  function hook(doc) {
+    let down = null;
+    const mark = (id, on) => { for (const el of doc.querySelectorAll('[data-action]')) if (el.getAttribute('data-action') === id) { if (on) el.setAttribute('data-active', 'true'); else el.removeAttribute('data-active'); } };
+    doc.addEventListener('pointerdown', e => {
+      const key = e.target.closest && e.target.closest('[data-action]');
+      const pad = e.target.closest && e.target.closest('[data-unlim-trackpad]');
+      if (pad) { said(T.tp + ' ' + pad.getAttribute('data-unlim-trackpad')); return; }
+      if (!key) return;
+      e.preventDefault();
+      const id = key.getAttribute('data-action'), a = pack.actions.get(id);
+      down = id; mark(id, true);
+      const fa = (pack.fb.actions || {})[id] || {};
+      play(fa.onPress || pack.fb.defaultKeyPress);
+      said(T.press + ': ' + id + ' — ' + describe(a));
+      const target = a && (a.kind === 'layer' ? a.target : a.kind === 'tapHold' && a.tap && a.tap.kind === 'layer' ? a.tap.target : null);
+      if (target && pack.layers.includes(target)) show(target);
+    });
+    const up = () => {
+      if (down === null) return;
+      const id = down; down = null; mark(id, false);
+      const fa = (pack.fb.actions || {})[id] || {};
+      if (fa.onComplete) play(fa.onComplete);
+    };
+    doc.addEventListener('pointerup', up); doc.addEventListener('pointercancel', up);
+    doc.addEventListener('pointerleave', up);
+  }
+
+  // ---- the size of the frame ----
+  const box = $('box');
+  const sizeText = () => { $('size').textContent = Math.round(box.clientWidth) + ' × ' + Math.round(box.clientHeight) + ' px'; };
+  new ResizeObserver(sizeText).observe(box);
+  for (const b of document.querySelectorAll('[data-size]')) b.onclick = () => { const [w, h] = b.dataset.size.split('x'); box.style.width = w + 'px'; box.style.height = h + 'px'; };
+
+  // ---- choosing files ----
+  const guard = async fn => { try { await fn(); } catch (e) { notes.textContent = ''; note(T.bad + ': ' + (e && e.message), 'err'); } };
+  $('pickDir').onchange = e => guard(async () => load(await readFolder(e.target.files)));
+  $('pickFile').onchange = e => guard(async () => { const f = e.target.files[0]; if (f) await load(await readZip(await f.arrayBuffer())); });
+  const drop = $('drop');
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); const f = e.dataTransfer.files[0]; if (f) guard(async () => load(await readZip(await f.arrayBuffer()))); });
+})();
+</script>
+</body>
+</html>

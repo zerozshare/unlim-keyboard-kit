@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "size": {
+    "narrow": {"cols": 8, "rows": 4},
+    "wide": {"cols": 14, "rows": 4}
+  },
+  "surfaces": {
+    "look": {"speed": 1.5, "tap": false}
+  }
+}

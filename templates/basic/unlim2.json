@@ -1,0 +1,7 @@
+{
+  "v": 1,
+  "size": {
+    "narrow": {"cols": 5, "rows": 3},
+    "wide": {"cols": 10, "rows": 3}
+  }
+}

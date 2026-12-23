@@ -1,0 +1,17 @@
+{
+  "format": "unlim-input-layout",
+  "formatVersion": 1,
+  "runtimeApi": 1,
+  "id": "cc.unlim.kit.neko-numpad",
+  "version": "1.0.0",
+  "name": "ねこのテンキー",
+  "description": "肉球の印のテンキーと、ねこ耳のEnter。押すと、ぽんと鳴ります。Paw-print number keys and a cat-eared Enter key that pops.",
+  "authors": ["Unlim keyboard kit"],
+  "preview": "preview.png",
+  "licenseFile": "LICENSE.txt",
+  "creditsFile": "CREDITS.txt",
+  "entry": "layout.html",
+  "stylesheet": "layout.css",
+  "bindings": "bindings.json",
+  "capabilities": ["keyboard", "macros", "audio-feedback"]
+}

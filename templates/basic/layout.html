@@ -1,0 +1,63 @@
+<!--
+  layout.html : 見えるキー / the keys you see
+
+  使える部品 / tags:  section div span button p label strong em small br img
+  使える属性 / attributes:  id class title lang dir role aria-label aria-hidden
+                            data-layer data-action data-unlim-trackpad type src alt width height
+  キー / a key:    data-action="（bindings.jsonの動きの名前 / an action of bindings.json）"
+  層 / a layer:    data-layer="名前 / name"  1度に1つだけ出ます。初めは最初の層 / one at a time; the first one at the start
+  style=""・<script>・<svg>は使えません / are not allowed. 見た目はlayout.cssへ / the look goes in layout.css.
+-->
+<div class="kb">
+
+  <!-- 層1: いつもの面 / layer 1: the main face -->
+  <div class="layer" data-layer="main">
+    <div class="row">
+      <button class="key" data-action="esc"><span class="t">Esc</span></button>
+      <button class="key" data-action="tab" aria-label="Tab"><span class="t">⇥</span></button>
+      <button class="key" data-action="copy" aria-label="Copy"><span class="t"><span class="mac">⌘</span><span class="pc">Ctrl+</span>C</span></button>
+      <button class="key" data-action="paste" aria-label="Paste"><span class="t"><span class="mac">⌘</span><span class="pc">Ctrl+</span>V</span></button>
+      <button class="key" data-action="bksp" aria-label="Backspace"><span class="t">⌫</span></button>
+    </div>
+    <div class="row">
+      <button class="key mod" data-action="shift" aria-label="Shift"><span class="t">⇧</span></button>
+      <button class="key" data-action="undo" aria-label="Undo"><span class="t"><span class="mac">⌘</span><span class="pc">Ctrl+</span>Z</span></button>
+      <button class="key" data-action="up" aria-label="Up"><span class="t">↑</span></button>
+      <button class="key" data-action="star" aria-label="Star"><span class="t">★</span></button>
+      <button class="key big" data-action="enter" aria-label="Enter"><span class="t">⏎</span></button>
+    </div>
+    <div class="row">
+      <button class="key mod" data-action="toFn" aria-label="Function keys"><span class="t">Fn</span></button>
+      <button class="key" data-action="left" aria-label="Left"><span class="t">←</span></button>
+      <button class="key" data-action="down" aria-label="Down"><span class="t">↓</span></button>
+      <button class="key" data-action="right" aria-label="Right"><span class="t">→</span></button>
+      <button class="key big" data-action="space" aria-label="Space"><span class="t">␣</span></button>
+    </div>
+  </div>
+
+  <!-- 層2: Fキー / layer 2: the F keys -->
+  <div class="layer" data-layer="fn">
+    <div class="row">
+      <button class="key" data-action="f1"><span class="t">F1</span></button>
+      <button class="key" data-action="f2"><span class="t">F2</span></button>
+      <button class="key" data-action="f3"><span class="t">F3</span></button>
+      <button class="key" data-action="f4"><span class="t">F4</span></button>
+      <button class="key" data-action="f5"><span class="t">F5</span></button>
+    </div>
+    <div class="row">
+      <button class="key" data-action="f6"><span class="t">F6</span></button>
+      <button class="key" data-action="f7"><span class="t">F7</span></button>
+      <button class="key" data-action="f8"><span class="t">F8</span></button>
+      <button class="key" data-action="f9"><span class="t">F9</span></button>
+      <button class="key" data-action="f10"><span class="t">F10</span></button>
+    </div>
+    <div class="row">
+      <button class="key mod" data-action="toMain" aria-label="Back"><span class="t">←ABC</span></button>
+      <button class="key" data-action="f11"><span class="t">F11</span></button>
+      <button class="key" data-action="f12"><span class="t">F12</span></button>
+      <button class="key" data-action="home"><span class="t">Home</span></button>
+      <button class="key" data-action="end"><span class="t">End</span></button>
+    </div>
+  </div>
+
+</div>

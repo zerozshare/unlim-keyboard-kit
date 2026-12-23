@@ -1,0 +1,57 @@
+<!--
+  layout.html : お絵描きソフトのショートカット / shortcuts for drawing apps
+  2つの層: tools（初めに出る）とmore / two layers: tools (shown first) and more.
+  ⌘とCtrl: 動きの"MetaLeft"は、相手がMacなら⌘、Windows・LinuxならCtrlになります。
+  "MetaLeft" in an action is ⌘ on a Mac host and Ctrl on Windows and Linux hosts.
+-->
+<div class="kb">
+
+  <div class="layer" data-layer="tools">
+    <div class="row">
+      <button class="key" data-action="undo" aria-label="Undo"><span class="t">↶</span><small class="s">Undo</small></button>
+      <button class="key" data-action="redo" aria-label="Redo"><span class="t">↷</span><small class="s">Redo</small></button>
+      <button class="key tool" data-action="brush" aria-label="Brush (B)"><span class="t">B</span><small class="s">Brush</small></button>
+      <button class="key tool" data-action="eraser" aria-label="Eraser (E)"><span class="t">E</span><small class="s">Eraser</small></button>
+      <button class="key tool" data-action="picker" aria-label="Color picker (I)"><span class="t">I</span><small class="s">Picker</small></button>
+    </div>
+    <div class="row">
+      <button class="key" data-action="smaller" aria-label="Brush smaller"><span class="t">[</span><small class="s">Size −</small></button>
+      <button class="key" data-action="bigger" aria-label="Brush bigger"><span class="t">]</span><small class="s">Size +</small></button>
+      <button class="key wide" data-action="hand" aria-label="Hand (hold Space)"><span class="t">✋</span><small class="s">Hand</small></button>
+      <button class="key" data-action="zoomIn" aria-label="Zoom in"><span class="t">＋</span><small class="s">Zoom</small></button>
+      <button class="key" data-action="zoomOut" aria-label="Zoom out"><span class="t">－</span><small class="s">Zoom</small></button>
+    </div>
+    <div class="row">
+      <button class="key mod" data-action="shift" aria-label="Shift"><span class="t">⇧</span><small class="s">Shift</small></button>
+      <button class="key mod" data-action="alt" aria-label="Alt / Option"><span class="t"><span class="mac">⌥</span><span class="pc">Alt</span></span><small class="s">Hold</small></button>
+      <button class="key mod" data-action="primary" aria-label="Command / Control"><span class="t"><span class="mac">⌘</span><span class="pc">Ctrl</span></span><small class="s">Hold</small></button>
+      <button class="key" data-action="fit" aria-label="Fit to screen"><span class="t">⤢</span><small class="s">Fit</small></button>
+      <button class="key mod" data-action="toMore" aria-label="More keys"><span class="t">•••</span><small class="s">More</small></button>
+    </div>
+  </div>
+
+  <div class="layer" data-layer="more">
+    <div class="row">
+      <button class="key" data-action="save" aria-label="Save"><span class="t">S</span><small class="s">Save</small></button>
+      <button class="key" data-action="newLayer" aria-label="New layer"><span class="t">＋▭</span><small class="s">New layer</small></button>
+      <button class="key" data-action="selectAll" aria-label="Select all"><span class="t">A</span><small class="s">Select all</small></button>
+      <button class="key" data-action="deselect" aria-label="Deselect"><span class="t">D</span><small class="s">Deselect</small></button>
+      <button class="key" data-action="transform" aria-label="Transform"><span class="t">T</span><small class="s">Transform</small></button>
+    </div>
+    <div class="row">
+      <button class="key tool" data-action="fill" aria-label="Fill (G)"><span class="t">G</span><small class="s">Fill</small></button>
+      <button class="key tool" data-action="lasso" aria-label="Lasso (L)"><span class="t">L</span><small class="s">Lasso</small></button>
+      <button class="key tool" data-action="move" aria-label="Move (V)"><span class="t">V</span><small class="s">Move</small></button>
+      <button class="key tool" data-action="text" aria-label="Text (T)"><span class="t">T</span><small class="s">Text</small></button>
+      <button class="key tool" data-action="rotate" aria-label="Rotate view (R)"><span class="t">R</span><small class="s">Rotate</small></button>
+    </div>
+    <div class="row">
+      <button class="key mod" data-action="toTools" aria-label="Back to tools"><span class="t">←</span><small class="s">Tools</small></button>
+      <button class="key" data-action="copy" aria-label="Copy"><span class="t">C</span><small class="s">Copy</small></button>
+      <button class="key" data-action="paste" aria-label="Paste"><span class="t">V</span><small class="s">Paste</small></button>
+      <button class="key" data-action="cut" aria-label="Cut"><span class="t">X</span><small class="s">Cut</small></button>
+      <button class="key" data-action="delete" aria-label="Delete"><span class="t">Del</span><small class="s">Delete</small></button>
+    </div>
+  </div>
+
+</div>

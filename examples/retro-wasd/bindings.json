@@ -1,0 +1,49 @@
+{
+  "actions": {
+    "esc":      {"kind": "hold", "keys": ["Escape"]},
+    "d1":       {"kind": "hold", "keys": ["Digit1"]},
+    "d2":       {"kind": "hold", "keys": ["Digit2"]},
+    "d3":       {"kind": "hold", "keys": ["Digit3"]},
+    "d4":       {"kind": "hold", "keys": ["Digit4"]},
+    "tab":      {"kind": "hold", "keys": ["Tab"]},
+    "q":        {"kind": "hold", "keys": ["KeyQ"]},
+    "w":        {"kind": "hold", "keys": ["KeyW"]},
+    "e":        {"kind": "hold", "keys": ["KeyE"]},
+    "r":        {"kind": "hold", "keys": ["KeyR"]},
+    "shift":    {"kind": "hold", "keys": ["ShiftLeft"]},
+    "a":        {"kind": "hold", "keys": ["KeyA"]},
+    "s":        {"kind": "hold", "keys": ["KeyS"]},
+    "d":        {"kind": "hold", "keys": ["KeyD"]},
+    "f":        {"kind": "hold", "keys": ["KeyF"]},
+    "c":        {"kind": "hold", "keys": ["KeyC"]},
+    "z":        {"kind": "hold", "keys": ["KeyZ"]},
+    "x":        {"kind": "hold", "keys": ["KeyX"]},
+    "space":    {"kind": "hold", "keys": ["Space"]},
+    "mb_left":  {"kind": "mouseHold", "button": "left"},
+    "mb_right": {"kind": "mouseHold", "button": "right"}
+  },
+  "surfaces": {
+    "look": {"kind": "trackpad", "mode": "relative", "gestureProfile": "standard"}
+  },
+  "feedback": {
+    "sounds": {
+      "blip":   {"file": "sounds/blip-down.wav", "gain": 0.35},
+      "blipUp": {"file": "sounds/blip-up.wav", "gain": 0.2},
+      "boom":   {"file": "sounds/thock-down.wav", "gain": 0.6},
+      "boomUp": {"file": "sounds/thock-up.wav", "gain": 0.3}
+    },
+    "defaultKeyPress": "blip",
+    "actions": {
+      "space":    {"onPress": "boom", "onComplete": "boomUp"},
+      "mb_left":  {"onPress": "boom", "onComplete": "boomUp"},
+      "mb_right": {"onPress": "boom", "onComplete": "boomUp"},
+      "w": {"onComplete": "blipUp"},
+      "a": {"onComplete": "blipUp"},
+      "s": {"onComplete": "blipUp"},
+      "d": {"onComplete": "blipUp"}
+    },
+    "surfaces": {
+      "look": {"onLeftClick": "blip", "onRightClick": "blip"}
+    }
+  }
+}

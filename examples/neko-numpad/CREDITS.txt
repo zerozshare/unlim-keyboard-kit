@@ -1,0 +1,3 @@
+Sounds: made with make_sounds.py (synthesized from numbers, no recordings).
+Pictures: paw.png, drawn from circles by a small script (no other pictures).
+Fonts: the fonts of the device.

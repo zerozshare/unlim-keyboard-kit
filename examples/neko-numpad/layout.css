@@ -1,0 +1,114 @@
+/* ねこのテンキー: クリーム色の地、白いまるいキー、数字のキーに肉球、Enterにねこ耳 */
+
+.kb {
+  --board: #fff3e4;
+  --key: #ffffff;
+  --key-text: #6b4a3a;
+  --key-edge: #f2c9bf;
+  --fn: #fde6da;
+  --op: #ffe0e6;
+  --enter: #ff9db4;
+  --enter-text: #ffffff;
+  --press: #ffc7d4;
+  --press-text: #6b4a3a;
+  --gap: 7px;
+  --edge: 9px;
+  --radius: 999px;
+}
+/* (Unlimの明るい・暗いの印は使わず、いつもクリーム色。電子ペーパーの時はUnlimが白と黒にします)
+   (always cream, whatever the light or dark look of Unlim; on e-paper Unlim draws it in black and white) */
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: "Hiragino Maru Gothic ProN", "Arial Rounded MT Bold", system-ui, -apple-system, "Segoe UI", "Noto Sans JP", sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.kb {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--edge);
+  background: radial-gradient(circle at 20% 10%, #ffffff 0, var(--board) 60%);
+}
+
+.pad4 {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: var(--gap);
+}
+.tall { grid-row: span 2; }
+
+.key {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 2px solid var(--key-edge);
+  border-radius: min(var(--radius), 22px);
+  background: var(--key);
+  color: var(--key-text);
+  box-shadow: 0 4px 0 var(--key-edge);
+  font: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+  transition: transform 80ms ease-out, background-color 80ms ease-out, box-shadow 80ms ease-out;
+}
+.key.fn { background: var(--fn); }
+.key.op { background: var(--op); }
+.key.enter { background: var(--enter); color: var(--enter-text); border-color: #f07c98; box-shadow: 0 4px 0 #e0607f; }
+
+/* 数字のキーの右下に、うすい肉球 / a faint paw print in a corner of the digit keys */
+.key.num::after {
+  content: "";
+  position: absolute;
+  right: 8%;
+  bottom: 10%;
+  width: 28%;
+  height: 28%;
+  background: url("paw.png") center / contain no-repeat;
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+/* Enterのねこ耳（角をまるめた四角を45度まわした物）/ cat ears on Enter: rounded squares turned 45 degrees */
+.key.enter::before,
+.key.enter > .t::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px 0 4px 0;
+  background: var(--enter);
+  border: 2px solid #f07c98;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+.key.enter::before { left: 18%; }
+.key.enter > .t { position: static; }
+.key.enter > .t::before { right: 18%; }
+
+.t {
+  font-size: clamp(11px, min(40cqh, 30cqw), 30px);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.key[data-active] {
+  transform: translateY(3px) scale(0.95);
+  box-shadow: 0 1px 0 var(--key-edge);
+  background: var(--press);
+  color: var(--press-text);
+}
+.key.enter[data-active] { background: #ff86a3; color: #ffffff; }

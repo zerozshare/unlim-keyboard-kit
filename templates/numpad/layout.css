@@ -1,0 +1,96 @@
+/*
+  layout.css : テンキー / a number pad
+  キーをgrid（4列）で並べます。列と段は枠に合わせて伸びます。
+  The keys sit in a grid of 4 columns; the columns and rows stretch with the frame.
+*/
+
+.kb {
+  --board: #22252b;
+  --key: #33373f;
+  --key-text: #f3f4f6;
+  --key-edge: #15171b;
+  --fn: #2a2d34;
+  --op: #3f4654;
+  --enter: #3d6fd6;
+  --enter-text: #ffffff;
+  --press: #ffd166;
+  --press-text: #22252b;
+  --gap: 5px;
+  --edge: 6px;
+  --radius: 10px;
+}
+body[data-unlim-theme="light"] .kb {
+  --board: #e8eaee;
+  --key: #ffffff;
+  --key-text: #22252b;
+  --key-edge: #bcc1ca;
+  --fn: #dde0e6;
+  --op: #d3d8e1;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.kb {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--edge);
+  background: var(--board);
+}
+
+/* 4列のgrid。段の数はキーの数で決まる / a grid of 4 columns; the rows follow from the keys */
+.pad4 {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: var(--gap);
+}
+.tall { grid-row: span 2; }
+
+.key {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--key);
+  color: var(--key-text);
+  box-shadow: 0 3px 0 var(--key-edge);
+  font: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+  transition: transform 60ms ease-out, background-color 60ms ease-out;
+}
+.key.fn { background: var(--fn); }
+.key.op { background: var(--op); }
+.key.enter { background: var(--enter); color: var(--enter-text); }
+
+.t {
+  font-size: clamp(11px, min(46cqh, 34cqw), 30px);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.key[data-active] {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 var(--key-edge);
+  background: var(--press);
+  color: var(--press-text);
+}
+
+.mac { display: none; }
+body[data-unlim-host="darwin"] .mac { display: inline; }
+body[data-unlim-host="darwin"] .pc { display: none; }

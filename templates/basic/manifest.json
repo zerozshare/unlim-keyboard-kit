@@ -1,0 +1,16 @@
+{
+  "format": "unlim-input-layout",
+  "formatVersion": 1,
+  "runtimeApi": 1,
+  "id": "com.example.basic-keys",
+  "version": "1.0.0",
+  "name": "Basic Keys",
+  "description": "Arrows, editing keys and copy / paste / undo, with an F-key layer.",
+  "authors": ["Your Name"],
+  "licenseFile": "LICENSE.txt",
+  "creditsFile": "CREDITS.txt",
+  "entry": "layout.html",
+  "stylesheet": "layout.css",
+  "bindings": "bindings.json",
+  "capabilities": ["keyboard", "macros", "audio-feedback"]
+}

@@ -1,0 +1,58 @@
+{
+  "actions": {
+    "undo":      {"kind": "chord", "keys": ["MetaLeft", "KeyZ"]},
+    "redo":      {"kind": "chord", "keys": ["MetaLeft", "ShiftLeft", "KeyZ"]},
+    "brush":     {"kind": "hold", "keys": ["KeyB"]},
+    "eraser":    {"kind": "hold", "keys": ["KeyE"]},
+    "picker":    {"kind": "hold", "keys": ["KeyI"]},
+    "smaller":   {"kind": "hold", "keys": ["BracketLeft"]},
+    "bigger":    {"kind": "hold", "keys": ["BracketRight"]},
+    "hand":      {"kind": "hold", "keys": ["Space"]},
+    "zoomIn":    {"kind": "chord", "keys": ["MetaLeft", "Equal"]},
+    "zoomOut":   {"kind": "chord", "keys": ["MetaLeft", "Minus"]},
+    "shift":     {"kind": "hold", "keys": ["ShiftLeft"]},
+    "alt":       {"kind": "hold", "keys": ["AltLeft"]},
+    "primary":   {"kind": "hold", "keys": ["MetaLeft"]},
+    "fit":       {"kind": "chord", "keys": ["MetaLeft", "Digit0"]},
+    "toMore":    {"kind": "layer", "target": "more"},
+    "save":      {"kind": "chord", "keys": ["MetaLeft", "KeyS"]},
+    "newLayer":  {"kind": "chord", "keys": ["MetaLeft", "ShiftLeft", "KeyN"]},
+    "selectAll": {"kind": "chord", "keys": ["MetaLeft", "KeyA"]},
+    "deselect":  {"kind": "chord", "keys": ["MetaLeft", "KeyD"]},
+    "transform": {"kind": "chord", "keys": ["MetaLeft", "KeyT"]},
+    "fill":      {"kind": "hold", "keys": ["KeyG"]},
+    "lasso":     {"kind": "hold", "keys": ["KeyL"]},
+    "move":      {"kind": "hold", "keys": ["KeyV"]},
+    "text":      {"kind": "hold", "keys": ["KeyT"]},
+    "rotate":    {"kind": "hold", "keys": ["KeyR"]},
+    "toTools":   {"kind": "layer", "target": "tools"},
+    "copy":      {"kind": "chord", "keys": ["MetaLeft", "KeyC"]},
+    "paste":     {"kind": "chord", "keys": ["MetaLeft", "KeyV"]},
+    "cut":       {"kind": "chord", "keys": ["MetaLeft", "KeyX"]},
+    "delete":    {"kind": "hold", "keys": ["Delete"]}
+  },
+  "feedback": {
+    "sounds": {
+      "tap":  {"file": "sounds/soft-down.wav", "gain": 0.4},
+      "lift": {"file": "sounds/soft-up.wav", "gain": 0.2},
+      "pick": {"file": "sounds/pop-down.wav", "gain": 0.4},
+      "pickUp": {"file": "sounds/pop-up.wav", "gain": 0.2}
+    },
+    "defaultKeyPress": "tap",
+    "actions": {
+      "brush":   {"onPress": "pick", "onComplete": "pickUp"},
+      "eraser":  {"onPress": "pick", "onComplete": "pickUp"},
+      "picker":  {"onPress": "pick", "onComplete": "pickUp"},
+      "fill":    {"onPress": "pick", "onComplete": "pickUp"},
+      "lasso":   {"onPress": "pick", "onComplete": "pickUp"},
+      "move":    {"onPress": "pick", "onComplete": "pickUp"},
+      "text":    {"onPress": "pick", "onComplete": "pickUp"},
+      "rotate":  {"onPress": "pick", "onComplete": "pickUp"},
+      "undo":    {"onComplete": "lift"},
+      "redo":    {"onComplete": "lift"},
+      "hand":    {"onComplete": "lift"},
+      "toMore":  {"onComplete": "lift"},
+      "toTools": {"onComplete": "lift"}
+    }
+  }
+}

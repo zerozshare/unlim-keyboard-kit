@@ -1,0 +1,17 @@
+{
+  "format": "unlim-input-layout",
+  "formatVersion": 1,
+  "runtimeApi": 1,
+  "id": "cc.unlim.kit.pastel-drawing",
+  "version": "1.0.0",
+  "name": "パステルお絵描き",
+  "description": "パステル色の、お絵描きソフトのショートカット。字は日本語。Pastel shortcut keys for drawing apps, with Japanese labels.",
+  "authors": ["Unlim keyboard kit"],
+  "preview": "preview.png",
+  "licenseFile": "LICENSE.txt",
+  "creditsFile": "CREDITS.txt",
+  "entry": "layout.html",
+  "stylesheet": "layout.css",
+  "bindings": "bindings.json",
+  "capabilities": ["keyboard", "audio-feedback"]
+}

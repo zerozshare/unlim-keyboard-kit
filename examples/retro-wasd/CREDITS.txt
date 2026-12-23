@@ -1,0 +1,3 @@
+Sounds: made with make_sounds.py (synthesized from numbers, no recordings).
+Pictures: none (the dots and lines are CSS).
+Fonts: the fonts of the device.

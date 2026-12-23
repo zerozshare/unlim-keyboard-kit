@@ -1,0 +1,102 @@
+/* Retro WASD: 紺の地に走査線、角ばった「ドット」のキー、光るWASD、点々のトラックパッド
+   a navy board with scan lines, square "pixel" keys, glowing W A S D and a dotted trackpad */
+
+.kb {
+  --board: #0b1030;
+  --key: #1c2457;
+  --key-text: #e8ecff;
+  --key-edge: #000000;
+  --move: #0f3d1f;
+  --move-text: #39ff88;
+  --mod: #2b1f57;
+  --big: #3a1650;
+  --fire: #5a1030;
+  --aim: #103a5a;
+  --press: #ffe14d;
+  --press-text: #1a1400;
+  --gap: 6px;
+  --edge: 8px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body {
+  font-family: "Courier New", Menlo, Consolas, monospace;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.kb {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  gap: calc(var(--gap) * 2);
+  padding: var(--edge);
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 4px),
+    var(--board);
+}
+.left { flex: 5 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap); }
+.right { flex: 3 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--gap); }
+.row { flex: 1 1 0; min-height: 0; display: flex; gap: var(--gap); }
+
+/* 角のない四角に、黒い段の影 / square keys with a hard black step shadow */
+.key {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 3px solid #000000;
+  border-radius: 0;
+  background: var(--key);
+  color: var(--key-text);
+  box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.35), inset 3px 3px 0 rgba(255, 255, 255, 0.12), 4px 4px 0 var(--key-edge);
+  font: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+.key.move { background: var(--move); color: var(--move-text); text-shadow: 0 0 6px rgba(57, 255, 136, 0.8); }
+.key.mod { background: var(--mod); }
+.key.big { background: var(--big); }
+.key.fire { background: var(--fire); }
+.key.aim { background: var(--aim); }
+.w2 { flex-grow: 2; }
+
+.t {
+  font-size: clamp(10px, min(40cqh, 26cqw), 26px);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* 押すと影の分だけ沈む / pressed: the key sinks by the depth of its shadow */
+.key[data-active] {
+  transform: translate(4px, 4px);
+  box-shadow: inset 3px 3px 0 rgba(0, 0, 0, 0.35);
+  background: var(--press);
+  color: var(--press-text);
+  text-shadow: none;
+}
+
+.pad {
+  flex: 3 1 0;
+  min-height: 0;
+  border: 3px solid #000000;
+  background:
+    radial-gradient(circle, #2c3a8c 1.5px, transparent 2px) 0 0 / 14px 14px,
+    #111845;
+  box-shadow: 4px 4px 0 #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pad-label {
+  font-size: 14px;
+  letter-spacing: 0.3em;
+  color: #4a5bb8;
+}
+.buttons { flex: 1 1 0; }
